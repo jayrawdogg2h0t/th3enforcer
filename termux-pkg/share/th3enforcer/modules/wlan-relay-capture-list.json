@@ -1,0 +1,8 @@
+{
+  "id": "wlan-relay-capture-list",
+  "name": "Relay Capture List",
+  "category": "Wireless Relay",
+  "description": "List capture files stored on the relay.",
+  "exec": "wlanctl capture list",
+  "args": []
+}

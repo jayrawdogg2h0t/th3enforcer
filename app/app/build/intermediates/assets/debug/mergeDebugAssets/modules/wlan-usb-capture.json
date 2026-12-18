@@ -1,0 +1,11 @@
+{
+  "id": "wlan-usb-capture",
+  "name": "Local USB Capture",
+  "category": "Wireless",
+  "description": "Capture through an attached USB Wi-Fi adapter using the userspace driver and airodump-ng.",
+  "exec": "wlan-usb-capture",
+  "args": [
+    {"key":"channel","label":"Channel","type":"number","flag":"","placeholder":"6","default":"6"},
+    {"key":"band","label":"Channel width","type":"select","flag":"","placeholder":"HT20","default":"HT20","options":["HT20","HT40+","HT40-","VHT80","10M"]}
+  ]
+}

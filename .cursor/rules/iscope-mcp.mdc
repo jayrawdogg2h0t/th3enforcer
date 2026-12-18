@@ -1,0 +1,43 @@
+---
+description: How to run an .ajs script in Oscilloscope through the iScope MCP server
+alwaysApply: true
+---
+
+# iScope MCP
+
+The server is `iscope-debug`. Call `system_guide` for the full guide. The same text is the resource `iscope://guide`.
+
+## First decision
+
+When `iscope-debug` and `debug_run` are available, do not ask the user to open Oscilloscope. When no process is running, `debug_run` with the default `autoLaunch` starts the program. `mwfFile` and `openFileBeforeRun` open the file. `debug_disconnect` closes the window only when this session opened it.
+
+Several windows are normal. The limit is 8. Each window has its own `session`. `newInstance` opens an extra window, and `debug_disconnect` closes that window. `targetPid` attaches to a window that is already open and leaves it open. The same `session` is for later calls to one window. A second window is another session.
+
+Call `system_guide` with topic `overview` before the first launch. For several windows, read topic `windows`.
+
+When the namespace is missing, the user step is Open MCPs, This Workspace, iscope-debug, Source. Gray Reads and Writes while the menu is Allow all are the normal Cursor state. The tools are allowed. Do not ask to enable each switch. A new chat is needed only when the tools are still missing after Source.
+
+When the Extensions row for iScope shows Restart Extensions, tell the user to click it. Reload Window keeps the previous extension running, so this rule and `system_guide` stay on the previous text. That click starts the new version, which rewrites this rule. Do not edit this rule or `mcp.json`.
+
+An `osc_meta` result "The oscillogram reader is not available" means `mwf-meta.cjs` is missing. The server is up. `debug_run` does not use that reader.
+
+- To run a script and wait for the end, call `debug_run`. `debug_launch` is for breakpoints. It returns in about 1.5 s.
+- `running` means the script is still going. `waitedMs` means this wait ended without a pause or a finish. Call `debug_wait` again. This is not a failure.
+- The script has finished only when the state is `terminated` and `exitInfo.reason` is `script-finished`. Then `debug_read_output`, then `debug_disconnect`.
+- `paused` with `stopped.reason` `exception` is a runtime error. The script will not finish by itself.
+- `disconnected` means the session was closed while a wait was pending.
+- `transition.next` names the tool to call next.
+- Always call `debug_disconnect` before leaving. It closes Oscilloscope only when this session launched it.
+- Do not taskkill `Oscilloscope.exe` or `iScopeBridge.exe` by image name.
+- Never confirm a Save changes dialog (Yes or OK, control id 6 or 1) unless the user asked to save that file.
+- Each window has its own `session`. Pass that same `session` on later calls for that window. A second window is another session.
+- `ui_script_stop`, `ui_panel_open`, `ui_report_show` and `ui_report_tab` act only on the window this session launched. A panel is `ui_panel_open`, not `executeFile`. The Report page is `ui_report_show`, then `ui_screenshot`. Pass `session` to `ui_screenshot` when the window is hidden.
+- `ui_report_tab` shows one tab inside the report. Pass its title, or key next or previous. It does not run a script. The Report page has to be the one on screen.
+- `ui_view_scroll` moves the waveform view: Home, End, Page Up, or Page Down. It does not run a script. The oscillogram page has to be the one on screen.
+- `ui_script_stop` refuses a script that already finished or stopped on a runtime error.
+- Do not run a script, `debug_evaluate`, or `Host.ReportOut` to read Host state. The selection is `ui_get_selection`. Bookmarks on the open document are `ui_get_bookmarks`, `ui_delete_bookmark` and `ui_clear_bookmarks`. Names, descriptions, markers and bookmarks stored in a file are `osc_meta`.
+
+## No tools
+
+If there is no `iscope-debug` namespace or no `debug_run`, stop. Do not look for a workaround, run a probe script, edit `mcp.json`, or run Enable MCP.
+Tell the user to open this folder, run Open MCPs, open iscope-debug under This Workspace, and turn on the Source switch. Gray Reads and Writes under Allow all are already allowed. Do not ask to enable each switch. A new chat is needed only when the tools are still missing after Source.

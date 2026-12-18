@@ -1,0 +1,10 @@
+{
+  "id": "opencode",
+  "name": "OpenCode (local)",
+  "category": "AI/Agent",
+  "description": "Runs the local opencode binary from $HOME/.opencode/bin/opencode inside Termux.",
+  "exec": "opencode",
+  "args": [
+    {"key":"prompt","label":"Prompt / args","type":"text","flag":"","placeholder":"--help","required":false}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "nslookup",
+  "name": "nslookup",
+  "category": "DNS",
+  "description": "DNS lookup utility.",
+  "exec": "nslookup",
+  "args": [
+    {"key":"host","label":"Host","type":"text","flag":"","placeholder":"example.com","required":true},
+    {"key":"server","label":"DNS server (optional)","type":"text","flag":"","placeholder":"1.1.1.1"}
+  ]
+}

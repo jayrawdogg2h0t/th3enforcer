@@ -1,0 +1,13 @@
+{
+  "id": "aircrack-ng",
+  "name": "Aircrack-ng",
+  "category": "Wireless",
+  "description": "WiFi security auditing suite (aircrack-ng binary).",
+  "exec": "aircrack-ng",
+  "args": [
+    {"key":"input","label":"Capture/Hash file","type":"file","flag":"","placeholder":"/sdcard/capture.cap","required":true},
+    {"key":"wordlist","label":"Wordlist (-w)","type":"file","flag":"-w","placeholder":"/sdcard/wordlist.txt"},
+    {"key":"bssid","label":"BSSID (-b)","type":"text","flag":"-b","placeholder":"AA:BB:CC:DD:EE:FF"},
+    {"key":"essid","label":"ESSID (-e)","type":"text","flag":"-e","placeholder":"MyWifi"}
+  ]
+}

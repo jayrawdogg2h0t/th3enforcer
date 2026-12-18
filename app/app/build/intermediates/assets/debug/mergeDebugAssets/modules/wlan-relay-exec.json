@@ -1,0 +1,13 @@
+{
+  "id": "wlan-relay-exec",
+  "name": "Relay Upload and Run",
+  "category": "Wireless Relay",
+  "description": "Upload a local binary, register it, and run it with JSON argv.",
+  "exec": "wlanctl exec",
+  "args": [
+    {"key":"binary","label":"Local binary path","type":"file","flag":"","placeholder":"/sdcard/Download/tool","required":true},
+    {"key":"name","label":"Relay tool name","type":"text","flag":"--name","placeholder":"local-tool","default":"local-tool"},
+    {"key":"argv_json","label":"JSON argv","type":"text","flag":"--argv-json","placeholder":"[\"-i\",\"wlan1mon\"]","default":"[]"},
+    {"key":"timeout","label":"Timeout seconds","type":"number","flag":"--timeout","placeholder":"30","default":"30"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "wlan-relay-deploy",
+  "name": "Relay Deploy Binary",
+  "category": "Wireless Relay",
+  "description": "Upload and checksum-register a local binary on the relay.",
+  "exec": "wlanctl deploy",
+  "args": [
+    {"key":"binary","label":"Local binary path","type":"file","flag":"","placeholder":"/sdcard/Download/tool","required":true},
+    {"key":"name","label":"Relay tool name","type":"text","flag":"--name","placeholder":"custom-tool","required":true}
+  ]
+}

@@ -1,0 +1,18 @@
+Package: th3enforcer
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: utils
+Maintainer: @YOUR_GITHUB_USER
+Depends: bash, python, perl
+Suggests: termux-api
+Filename: pool/main/th3enforcer_1.0.0_all.deb
+Size: 2437256
+MD5sum: f61a08299018f116c2295849c80fe042
+SHA1: d536a47ea40f183bd671d9f6e38641e9bfbb7e0f
+SHA256: 1993fc72bcd39ddeff8102ae96ae8b8537c0305ffb4556c6b39f748f6557a5b1
+SHA512: bad2e3d031817e55b4651383aede6110228d74ca8f606f061e010097785402da59b3568502a8e39cbbec46ed09a3ca2d272880f6dc3977d7b5dc1a51279ed753
+Homepage: https://github.com/YOUR_GITHUB_USER/th3enforcer
+Description: th3enforcer Termux companion CLI + modules
+ Runs local opencode and bundled tool modules (aircrack-ng/nslookup/villain/netexec/dnsenum/dnsrecon/nmcli).
+

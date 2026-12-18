@@ -1,0 +1,14 @@
+{
+  "id": "wlan-relay-inject",
+  "name": "Relay Injection Test",
+  "category": "Wireless Relay",
+  "description": "Authorized injection test through the relay aircrack toolset.",
+  "exec": "wlanctl inject",
+  "args": [
+    {"key":"attack","label":"Attack","type":"select","flag":"","placeholder":"deauth","options":["deauth","fakeauth","arpreplay"],"default":"deauth","required":true},
+    {"key":"bssid","label":"Target BSSID","type":"text","flag":"--bssid","placeholder":"AA:BB:CC:DD:EE:FF","required":true},
+    {"key":"client","label":"Client MAC (optional)","type":"text","flag":"--client","placeholder":"AA:BB:CC:DD:EE:FF"},
+    {"key":"count","label":"Frame count","type":"number","flag":"--count","placeholder":"10","default":"10"},
+    {"key":"authorize","label":"I am authorized to test this network","type":"bool","flag":"--yes","placeholder":"Confirm authorization","default":"false"}
+  ]
+}

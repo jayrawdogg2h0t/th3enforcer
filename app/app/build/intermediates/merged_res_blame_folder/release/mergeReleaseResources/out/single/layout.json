@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.th3enforcer.app-mergeReleaseResources-36:/layout/activity_main.xml",
+        "source": "com.th3enforcer.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-mergeReleaseResources-36:/layout/activity_main.xml",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/layout/activity_main.xml"
+    }
+]

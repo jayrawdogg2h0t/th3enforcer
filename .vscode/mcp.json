@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "iscope-debug": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/home/redstar/.config/Code/User/globalStorage/i-scope.iscope-debugger/mcp-launcher.cjs"
+      ]
+    }
+  }
+}
