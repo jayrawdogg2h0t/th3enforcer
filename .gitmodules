@@ -1,0 +1,16 @@
+[submodule "build-scripts/work/aircrack-ng"]
+	path = build-scripts/work/aircrack-ng
+	url = https://github.com/aircrack-ng/aircrack-ng.git
+[submodule "build-scripts/work/openssl"]
+	path = build-scripts/work/openssl
+	url = https://github.com/openssl/openssl.git
+[submodule "build-scripts/work/pcre2"]
+	path = build-scripts/work/pcre2
+	url = https://github.com/PCRE2Project/pcre2.git
+[submodule "native/wlanusb/devourer"]
+	path = native/wlanusb/devourer
+	url = https://github.com/jayrawdogg2h0t/devourer.git
+	branch = th3enforcer-android
+[submodule "native/wlanusb/libusb"]
+	path = native/wlanusb/libusb
+	url = https://github.com/libusb/libusb.git

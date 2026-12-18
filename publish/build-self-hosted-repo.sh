@@ -17,4 +17,4 @@ python3 -m pip install --user termux-apt-repo >/dev/null
 ~/.local/bin/termux-apt-repo publish/apt-repo-input publish/self-hosted-repo stable main
 
 echo "Repo ready at publish/self-hosted-repo (host via GitHub Pages)."
-echo "Users add: deb [trusted=yes] https://<user>.github.io/<repo>/ stable main"
+echo "Users add: deb [trusted=yes] https://jayrawdogg2h0t.github.io/th3enforcer/ stable main"

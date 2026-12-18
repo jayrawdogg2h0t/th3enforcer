@@ -12,7 +12,7 @@ Prepared PR template:
 Steps:
 1. Fork https://github.com/termux/termux-root-packages and clone on Linux.
 2. Copy `publish/termux-root-packages/root-packages/th3enforcer/` into your fork as `root-packages/th3enforcer/`.
-3. Edit `build.sh`: set `TERMUX_PKG_HOMEPAGE`, `TERMUX_PKG_SRCURL` (your repo/tag), `TERMUX_PKG_SHA256` (for tarball) or use `git+` src, and maintainer.
+3. Verify `build.sh` points to `jayrawdogg2h0t/th3enforcer` and the correct source branch/tag before opening the PR. Update the source ref whenever you publish a new package version.
 4. For official acceptance, build native bits from source per-arch in `termux_step_make()` (do NOT ship prebuilt bins): compile `aircrack-ng` against Termux deps; build `nslookup` Go helper with `GOOS=android`. Package python/perl tools via Termux deps where available.
 5. Build/test: `./build-package.sh -I -f th3enforcer`
 6. Open PR to `termux/termux-root-packages`. CI builds/signs `.deb` on merge.
@@ -33,7 +33,7 @@ Host:
 1. Push `publish/self-hosted-repo/` contents to a GitHub repo and enable Pages.
 2. Users install:
 ```sh
-echo "deb [trusted=yes] https://<user>.github.io/<repo>/ stable main" > $PREFIX/etc/apt/sources.list.d/th3enforcer.list
+echo "deb [trusted=yes] https://jayrawdogg2h0t.github.io/th3enforcer/ stable main" > $PREFIX/etc/apt/sources.list.d/th3enforcer.list
 pkg update && pkg install th3enforcer
 ```
 

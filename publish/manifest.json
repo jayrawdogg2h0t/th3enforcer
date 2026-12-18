@@ -1,8 +1,8 @@
 {
   "name": "th3enforcer",
   "version": "1.0.0",
-  "homepage": "https://github.com/YOUR_GITHUB_USER/th3enforcer",
-  "maintainer": "@YOUR_GITHUB_USER",
+  "homepage": "https://github.com/jayrawdogg2h0t/th3enforcer",
+  "maintainer": "@jayrawdogg2h0t",
   "description": "th3enforcer Termux companion CLI + modules (local tools and SSH relay via wlanctl)",
   "arch": "all",
   "depends": ["bash", "python", "perl", "openssh"],
