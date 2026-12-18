@@ -4,7 +4,7 @@ This package is intended for **termux-root-packages** (not main `termux-packages
 
 ## PR checklist
 1. Fork `termux/termux-root-packages` and create `root-packages/th3enforcer/build.sh`.
-2. Replace `YOUR_GITHUB_USER` in `build.sh` (`TERMUX_PKG_HOMEPAGE`, `TERMUX_PKG_SRCURL`, maintainer).
+2. Verify the prefilled `TERMUX_PKG_HOMEPAGE`, `TERMUX_PKG_SRCURL`, maintainer, and source branch in `build.sh` match the repository and release you intend to submit.
 3. Ensure source tarball/repo contains `termux-pkg/` payload (bin + modules + tools).
 4. For official acceptance, **do not ship prebuilt binaries**. Build native components per arch inside `termux_step_make()`:
    - `nslookup`: small Go binary (CGO_ENABLED=0, GOOS=android GOARCH=arm64/arm/amd64).

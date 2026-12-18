@@ -1,10 +1,10 @@
-TERMUX_PKG_HOMEPAGE=https://github.com/YOUR_GITHUB_USER/th3enforcer
+TERMUX_PKG_HOMEPAGE=https://github.com/jayrawdogg2h0t/th3enforcer
 TERMUX_PKG_DESCRIPTION="Android/Termux ops console companion CLI and module runner with SSH relay support"
 TERMUX_PKG_LICENSE="MIT"
-TERMUX_PKG_MAINTAINER="@YOUR_GITHUB_USER"
+TERMUX_PKG_MAINTAINER="@jayrawdogg2h0t"
 TERMUX_PKG_VERSION=1.0.0
-TERMUX_PKG_SRCURL=git+https://github.com/YOUR_GITHUB_USER/th3enforcer
-TERMUX_PKG_GIT_BRANCH=main
+TERMUX_PKG_SRCURL=git+https://github.com/jayrawdogg2h0t/th3enforcer
+TERMUX_PKG_GIT_BRANCH=master
 TERMUX_PKG_DEPENDS="bash, python, perl, openssh"
 TERMUX_PKG_SUGGESTS="termux-api"
 TERMUX_PKG_PLATFORM_INDEPENDENT=false

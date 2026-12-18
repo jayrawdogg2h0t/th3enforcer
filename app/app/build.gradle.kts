@@ -26,7 +26,7 @@ android {
 
     externalNativeBuild {
         cmake {
-            path = file("../../../Projects/wlan-relay-console/native/wlanusb/CMakeLists.txt")
+            path = file("../../native/wlanusb/CMakeLists.txt")
         }
     }
 

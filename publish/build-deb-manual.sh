@@ -26,8 +26,8 @@ cat > "$STAGE/DEBIAN/control" <<CTL
 Package: $PKGNAME
 Version: $VER
 Architecture: $ARCH
-Maintainer: @YOUR_GITHUB_USER
-Homepage: https://github.com/YOUR_GITHUB_USER/th3enforcer
+Maintainer: @jayrawdogg2h0t
+Homepage: https://github.com/jayrawdogg2h0t/th3enforcer
 Description: th3enforcer Termux companion CLI + modules
  Runs local tool modules and SSH relay workflows via wlanctl (monitor/capture/inject/deploy/run).
 Depends: bash, python, perl, openssh
