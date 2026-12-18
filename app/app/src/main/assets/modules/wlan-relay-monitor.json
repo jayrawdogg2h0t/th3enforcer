@@ -1,0 +1,12 @@
+{
+  "id": "wlan-relay-monitor",
+  "name": "Relay Monitor Mode",
+  "category": "Wireless Relay",
+  "description": "Enable or disable monitor mode on the relay-owned RTL88xxAU adapter.",
+  "exec": "wlanctl monitor",
+  "args": [
+    {"key":"mode","label":"Mode","type":"select","flag":"","placeholder":"--on","options":["--on","--off"],"default":"--on","required":true},
+    {"key":"channel","label":"Channel","type":"number","flag":"--channel","placeholder":"6","default":"6"},
+    {"key":"band","label":"Channel width","type":"select","flag":"--band","options":["HT20","HT40+","HT40-","VHT80"],"default":"HT20"}
+  ]
+}

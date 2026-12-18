@@ -1,0 +1,12 @@
+{
+  "id": "dnsenum",
+  "name": "dnsenum",
+  "category": "DNS",
+  "description": "DNS enumeration (Perl).",
+  "exec": "dnsenum",
+  "args": [
+    {"key":"domain","label":"Domain","type":"text","flag":"","placeholder":"example.com","required":true},
+    {"key":"threads","label":"Threads (--threads)","type":"number","flag":"--threads","placeholder":"5"},
+    {"key":"dnsserver","label":"DNS server (--dnsserver)","type":"text","flag":"--dnsserver","placeholder":"1.1.1.1"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "nmcli",
+  "name": "nmcli",
+  "category": "Network",
+  "description": "NetworkManager CLI (where supported in Termux environment).",
+  "exec": "nmcli",
+  "args": [
+    {"key":"object","label":"Object","type":"select","flag":"","options":["device","connection","general","radio","wifi"],"default":"device","required":true},
+    {"key":"action","label":"Action","type":"select","flag":"","options":["status","show","list","connect","disconnect","up","down"],"default":"status","required":true},
+    {"key":"extra","label":"Extra args","type":"text","flag":"","placeholder":"wlan0"}
+  ]
+}

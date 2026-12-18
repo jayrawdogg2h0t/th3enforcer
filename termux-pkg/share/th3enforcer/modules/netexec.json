@@ -1,0 +1,14 @@
+{
+  "id": "netexec",
+  "name": "NetExec",
+  "category": "Network",
+  "description": "NetExec (nxc) network execution toolkit (Python).",
+  "exec": "netexec",
+  "args": [
+    {"key":"proto","label":"Protocol","type":"select","flag":"","options":["smb","ssh","ldap","winrm","mssql","rdp","ftp"],"default":"smb","required":true},
+    {"key":"target","label":"Target","type":"text","flag":"","placeholder":"192.168.1.0/24","required":true},
+    {"key":"user","label":"User (-u)","type":"text","flag":"-u","placeholder":"user"},
+    {"key":"pass","label":"Password (-p)","type":"text","flag":"-p","placeholder":"pass"},
+    {"key":"extra","label":"Extra args","type":"text","flag":"","placeholder":"--shares"}
+  ]
+}

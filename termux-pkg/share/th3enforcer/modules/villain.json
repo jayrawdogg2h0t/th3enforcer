@@ -1,0 +1,11 @@
+{
+  "id": "villain",
+  "name": "Villain",
+  "category": "C2/Framework",
+  "description": "Villain framework (Python). Runs in Termux Python environment.",
+  "exec": "villain",
+  "args": [
+    {"key":"help","label":"Show help","type":"bool","flag":"-h","default":true},
+    {"key":"extra","label":"Extra args","type":"text","flag":"","placeholder":"--help"}
+  ]
+}

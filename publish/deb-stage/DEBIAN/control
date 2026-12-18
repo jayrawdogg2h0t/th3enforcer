@@ -1,0 +1,11 @@
+Package: th3enforcer
+Version: 1.0.0
+Architecture: all
+Maintainer: @YOUR_GITHUB_USER
+Homepage: https://github.com/YOUR_GITHUB_USER/th3enforcer
+Description: th3enforcer Termux companion CLI + modules
+ Runs local tool modules and SSH relay workflows via wlanctl (monitor/capture/inject/deploy/run).
+Depends: bash, python, perl, openssh
+Suggests: termux-api
+Section: utils
+Priority: optional

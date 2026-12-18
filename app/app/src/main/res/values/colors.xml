@@ -1,0 +1,24 @@
+<resources>
+    <color name="bg">#0B0F14</color>
+    <color name="bg2">#121923</color>
+    <color name="surface">#151D28</color>
+    <color name="surface2">#1C2735</color>
+    <color name="accent">#39FF88</color>
+    <color name="accent2">#00D4FF</color>
+    <color name="danger">#FF5C7A</color>
+    <color name="text">#E6EDF3</color>
+    <color name="muted">#9AA7B4</color>
+    <color name="stroke">#263242</color>
+
+    <!-- alt theme: amber -->
+    <color name="amber_accent">#FFB454</color>
+    <color name="amber_accent2">#FF6A3D</color>
+    <color name="amber_bg">#120E0A</color>
+    <color name="amber_surface">#1E1711</color>
+
+    <!-- alt theme: ice -->
+    <color name="ice_accent">#7DD3FC</color>
+    <color name="ice_accent2">#A78BFA</color>
+    <color name="ice_bg">#0A1018</color>
+    <color name="ice_surface">#121B29</color>
+</resources>

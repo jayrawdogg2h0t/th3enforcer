@@ -1,0 +1,12 @@
+{
+  "id": "dnsrecon",
+  "name": "dnsrecon",
+  "category": "DNS",
+  "description": "DNS reconnaissance (Python).",
+  "exec": "dnsrecon",
+  "args": [
+    {"key":"domain","label":"Domain (-d)","type":"text","flag":"-d","placeholder":"example.com","required":true},
+    {"key":"type","label":"Type (-t)","type":"select","flag":"-t","options":["std","rvl","brt","srv","axfr","goo","bing","snoop","tld","zonewalk"],"default":"std"},
+    {"key":"nameserver","label":"Nameserver (-n)","type":"text","flag":"-n","placeholder":"1.1.1.1"}
+  ]
+}

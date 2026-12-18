@@ -1,0 +1,11 @@
+{
+  "id": "wlan-relay-sync-tools",
+  "name": "Relay Sync Aircrack Tools",
+  "category": "Wireless Relay",
+  "description": "Deploy bundled th3enforcer aircrack binaries to the relay tool registry.",
+  "exec": "wlanctl sync-tools",
+  "args": [
+    {"key":"bin_dir","label":"Binary directory","type":"text","flag":"--bin-dir","placeholder":"/data/data/com.termux/files/usr/lib/th3enforcer/bin","default":"/data/data/com.termux/files/usr/lib/th3enforcer/bin"},
+    {"key":"suffix","label":"Filename suffix to strip","type":"text","flag":"--suffix","placeholder":"-android-arm64","default":"-android-arm64"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "wlan-relay-status",
+  "name": "Relay Status",
+  "category": "Wireless Relay",
+  "description": "Query RTL88xxAU monitor state and registered tools through the relay driver backend.",
+  "exec": "wlanctl status",
+  "args": []
+}

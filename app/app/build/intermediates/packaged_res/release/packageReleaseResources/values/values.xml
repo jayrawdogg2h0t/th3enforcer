@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#39FF88</color>
+    <color name="accent2">#00D4FF</color>
+    <color name="amber_accent">#FFB454</color>
+    <color name="amber_accent2">#FF6A3D</color>
+    <color name="amber_bg">#120E0A</color>
+    <color name="amber_surface">#1E1711</color>
+    <color name="bg">#0B0F14</color>
+    <color name="bg2">#121923</color>
+    <color name="danger">#FF5C7A</color>
+    <color name="ice_accent">#7DD3FC</color>
+    <color name="ice_accent2">#A78BFA</color>
+    <color name="ice_bg">#0A1018</color>
+    <color name="ice_surface">#121B29</color>
+    <color name="muted">#9AA7B4</color>
+    <color name="stroke">#263242</color>
+    <color name="surface">#151D28</color>
+    <color name="surface2">#1C2735</color>
+    <color name="text">#E6EDF3</color>
+    <string name="app_name">th3enforcer</string>
+    <string name="category">Category</string>
+    <string name="copy_cmd">Copy</string>
+    <string name="modules">Modules</string>
+    <string name="no_termux">Termux not found. Install from F-Droid/GitHub.</string>
+    <string name="output">Command preview</string>
+    <string name="pegilent_status">Data source</string>
+    <string name="run_in_termux">Run in Termux</string>
+    <string name="sent">Sent to Termux</string>
+    <string name="tagline">Termux-powered ops console</string>
+    <string name="termux_perm">Grant "Run commands in Termux" permission to th3enforcer in Android settings / Termux app settings.</string>
+    <string name="theme">Theme</string>
+    <style name="Th3Button" parent="Widget.Material3.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+    <style name="Th3Card">
+        <item name="android:background">@drawable/card_bg</item>
+        <item name="android:padding">14dp</item>
+    </style>
+    <style name="Theme.Th3enforcer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorSecondary">@color/accent2</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="materialButtonStyle">@style/Th3Button</item>
+    </style>
+</resources>

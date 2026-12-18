@@ -1,0 +1,11 @@
+{
+  "id": "wlan-relay-capture-export",
+  "name": "Relay Capture Export",
+  "category": "Wireless Relay",
+  "description": "Download a relay capture into Termux-visible shared storage.",
+  "exec": "wlanctl capture export",
+  "args": [
+    {"key":"id","label":"Capture id","type":"text","flag":"--id","placeholder":"latest","default":"latest"},
+    {"key":"out","label":"Local output path","type":"file","flag":"--out","placeholder":"/sdcard/Download/wlan.pcap","required":true}
+  ]
+}

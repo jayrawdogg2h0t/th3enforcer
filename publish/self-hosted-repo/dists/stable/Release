@@ -1,0 +1,23 @@
+Architectures: all
+Codename: stable
+Components: main
+Date: Fri, 18 Dec 2026 04:25:11 +0000
+Label: th3enforcer
+Origin: th3enforcer
+Suite: stable
+MD5Sum:
+ 2c4f6b82a2856b92fc4bf2800f0d919f              144 Release
+ aaad29f406ae5e876ad23930492dd676              749 main/binary-all/Packages
+ 7a227b4b3603e994ebcc18924ef58178              544 main/binary-all/Packages.gz
+SHA1:
+ 8e79a7515b155209245f80e7975a1874cb7f4922              144 Release
+ 25dd6e3a5c742eaebcccb543cf3054b7c9df655f              749 main/binary-all/Packages
+ 21bfc970ed2fcaf3935c50196f1153f1a7ffde22              544 main/binary-all/Packages.gz
+SHA256:
+ 0de6ba74430f52b30e9e0d822ba0bd8e398810edac8516e333e314f810b34812              144 Release
+ b0a652d2b9b07e3e5b8278f75694a9a88b74f714907dcc3613e8b97d8ad479e6              749 main/binary-all/Packages
+ 061f7555daa1b7e7d213c1f71cdd40d1fed9a8c98c1f7ee83b185e5dd29b1760              544 main/binary-all/Packages.gz
+SHA512:
+ 8f670a27e8321ce09de6c750f91a8daf1f73a2dce847b2eee9f7dd6a09f8bfdb5417312154bf7e6e010f8baead207d29a0e6dde0b05d8298784c9c358a192905              144 Release
+ 6a03b67a908ec8d4f62d9b5cf6858ffd196b15eace9c8987c99ed7e9b4b801a56940d144aa2eef72c7867679d3d7d1b85da772aae9404fc761e0000b3062da5d              749 main/binary-all/Packages
+ b070b5c5ce8369ab3379a0a0768367358b8fd5f9526859fce67347c39eaad34a455554c58a2dfbbbdb9747dd3b9eaf13ebf4e2bc3d51272d428f8d20780e9f13              544 main/binary-all/Packages.gz

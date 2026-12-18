@@ -1,0 +1,12 @@
+{
+  "id": "wlan-relay-capture-start",
+  "name": "Relay Capture Start",
+  "category": "Wireless Relay",
+  "description": "Start capture on the relay and store the PCAP there.",
+  "exec": "wlanctl capture start",
+  "args": [
+    {"key":"channel","label":"Channel","type":"number","flag":"--channel","placeholder":"6","default":"6"},
+    {"key":"bssid","label":"BSSID filter","type":"text","flag":"--bssid","placeholder":"AA:BB:CC:DD:EE:FF"},
+    {"key":"duration","label":"Duration seconds (0 = manual)","type":"number","flag":"--duration","placeholder":"0","default":"0"}
+  ]
+}

@@ -1,0 +1,93 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+MODDIR="$PREFIX/share/th3enforcer/modules"
+BIN_DIR="$PREFIX/lib/th3enforcer/bin"
+export PATH="$BIN_DIR:$PREFIX/bin:$PATH"
+
+cmd="${1:-help}"
+shift || true
+
+usage() {
+  cat <<'EOF'
+th3enforcer - Termux companion for the th3enforcer Android app
+
+Usage:
+  th3enforcer list
+  th3enforcer run <module> [args...]
+  th3enforcer info <module>
+  th3enforcer run wlanctl <cli-args...>
+  th3enforcer doctor
+
+Modules are defined in $PREFIX/share/th3enforcer/modules/*.json
+Relay modules use $PREFIX/bin/wlanctl and ~/.config/wlanctl/config.json
+EOF
+}
+
+list_modules() {
+  ls -1 "$MODDIR" 2>/dev/null | sed 's/\.json$//' || true
+}
+
+info_module() {
+  local m="$1"
+  local f="$MODDIR/$m.json"
+  [ -f "$f" ] || { echo "unknown module: $m" >&2; exit 2; }
+  cat "$f"
+}
+
+run_module() {
+  local m="$1"; shift || true
+  case "$m" in
+    aircrack-ng) exec "$BIN_DIR/aircrack-ng" "$@" ;;
+    nmcli) exec "$BIN_DIR/nmcli" "$@" ;;
+    nslookup) exec "$BIN_DIR/nslookup" "$@" ;;
+    villain) exec "$PREFIX/bin/python" "$PREFIX/share/th3enforcer/tools/villain/Villain.py" "$@" ;;
+    netexec) exec "$PREFIX/bin/python" -m nxc "$@" 2>/dev/null || exec "$PREFIX/bin/netexec" "$@" ;;
+    dnsenum) exec "$PREFIX/bin/perl" "$PREFIX/share/th3enforcer/tools/dnsenum/dnsenum.pl" "$@" ;;
+    dnsrecon) exec "$PREFIX/bin/python" "$PREFIX/share/th3enforcer/tools/dnsrecon/dnsrecon.py" "$@" ;;
+    opencode)
+      local oc="$HOME/.opencode/bin/opencode"
+      [ -x "$oc" ] || oc="$PREFIX/bin/opencode"
+      exec "$oc" "$@" ;;
+    wlanctl) exec "$PREFIX/bin/wlanctl" "$@" ;;
+    *)
+      # generic: try module json "exec" field via python (no jq dep)
+      local f="$MODDIR/$m.json"
+      if [ -f "$f" ]; then
+        local ex
+        ex=$(python - <<PY
+import json
+d=json.load(open('$f'))
+print(d.get('exec',''))
+PY
+)
+        if [ -n "$ex" ]; then
+          # shell-split minimal
+          read -r -a arr <<< "$ex"
+          exec "${arr[@]}" "$@"
+        fi
+      fi
+      echo "unknown module: $m" >&2; exit 2 ;;
+  esac
+}
+
+doctor() {
+  echo "PREFIX=$PREFIX"
+  echo "modules: $(list_modules | wc -l | tr -d ' ')"
+  for b in aircrack-ng nmcli nslookup; do
+    if [ -x "$BIN_DIR/$b" ]; then echo "ok  $b"; else echo "miss $b ($BIN_DIR/$b)"; fi
+  done
+  if [ -x "$PREFIX/bin/wlanctl" ]; then echo "ok  wlanctl"; else echo "miss wlanctl ($PREFIX/bin/wlanctl)"; fi
+  for t in python perl ssh scp; do command -v $t >/dev/null && echo "ok  $t" || echo "miss $t"; done
+  [ -x "$HOME/.opencode/bin/opencode" ] && echo "ok  opencode ($HOME/.opencode/bin/opencode)" || echo "miss opencode ($HOME/.opencode/bin/opencode)"
+}
+
+case "$cmd" in
+  help|-h|--help) usage ;;
+  list) list_modules ;;
+  info) info_module "${1:?module name required}" ;;
+  run) run_module "${1:?module name required}" "${@:2}" ;;
+  doctor) doctor ;;
+  *) usage; exit 2 ;;
+esac

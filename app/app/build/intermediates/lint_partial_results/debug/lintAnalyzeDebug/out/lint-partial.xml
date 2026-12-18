@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.2" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.th3enforcer.app.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.intent.action.VIEW (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/th3enforcer/app/TermuxBridge.kt"
+                            line="29"
+                            column="39"
+                            startOffset="992"
+                            endLine="29"
+                            endColumn="123"
+                            endOffset="1076"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.ice_accent"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="20"
+            column="12"
+            startOffset="673"
+            endLine="20"
+            endColumn="29"
+            endOffset="690"/>
+        <location id="R.color.amber_accent"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="14"
+            column="12"
+            startOffset="458"
+            endLine="14"
+            endColumn="31"
+            endOffset="477"/>
+        <location id="R.color.ice_accent2"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="21"
+            column="12"
+            startOffset="718"
+            endLine="21"
+            endColumn="30"
+            endOffset="736"/>
+        <location id="R.color.danger"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="8"
+            column="12"
+            startOffset="266"
+            endLine="8"
+            endColumn="25"
+            endOffset="279"/>
+        <location id="R.color.amber_bg"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="16"
+            column="12"
+            startOffset="553"
+            endLine="16"
+            endColumn="27"
+            endOffset="568"/>
+        <location id="R.string.pegilent_status"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="13"
+            column="13"
+            startOffset="688"
+            endLine="13"
+            endColumn="35"
+            endOffset="710"/>
+        <location id="R.color.ice_bg"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="22"
+            column="12"
+            startOffset="764"
+            endLine="22"
+            endColumn="25"
+            endOffset="777"/>
+        <location id="R.style.Th3Card"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/themes.xml"
+            line="17"
+            column="12"
+            startOffset="764"
+            endLine="17"
+            endColumn="26"
+            endOffset="778"/>
+        <location id="R.color.bg2"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="3"
+            column="12"
+            startOffset="60"
+            endLine="3"
+            endColumn="22"
+            endOffset="70"/>
+        <location id="R.color.amber_accent2"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="15"
+            column="12"
+            startOffset="505"
+            endLine="15"
+            endColumn="32"
+            endOffset="525"/>
+        <location id="R.color.ice_surface"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="23"
+            column="12"
+            startOffset="805"
+            endLine="23"
+            endColumn="30"
+            endOffset="823"/>
+        <location id="R.color.amber_surface"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="17"
+            column="12"
+            startOffset="596"
+            endLine="17"
+            endColumn="32"
+            endOffset="616"/>
+        <entry
+            name="model"
+            string="color[surface(U),stroke(U),surface2(U),bg(U),text(U),muted(U),accent(U),bg2(D),accent2(U),danger(D),amber_accent(D),amber_accent2(D),amber_bg(D),amber_surface(D),ice_accent(D),ice_accent2(D),ice_bg(D),ice_surface(D)],drawable[card_bg(U),card_bg_alt(U),ic_launcher_foreground(U)],id[title(U),subtitle(D),badge(U),pegilentStatus(U),themeSpinner(U),categorySpinner(U),moduleSpinner(U),moduleTitle(U),moduleDesc(U),argsContainer(U),commandPreview(U),textUsbStatus(U),btnUsbCapture(U),btnUsbStop(U),btnRun(U),btnCopy(U),hint(D)],layout[activity_main(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U),tagline(U),theme(U),category(U),modules(U),output(U),run_in_termux(U),copy_cmd(U),no_termux(U),termux_perm(U),sent(U),pegilent_status(D)],style[Theme_Th3enforcer(U),Widget_Material3_Button_OutlinedButton(R),Theme_Material3_Dark_NoActionBar(R),Th3Button(U),Widget_Material3_Button(R),Th3Card(D)];12^0^1,13^2^1,26^3^12^4^2a^5^13^6^2b^2c^2d^2e^36^2f^30,27^3^14,28^3^14,35^37^6^8^3^4^38,38^39,3a^12;;;"/>
+    </map>
+
+</incidents>

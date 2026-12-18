@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-release-37:/layout_activity_main.xml.flat",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-release-37:/drawable_card_bg.xml.flat",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/drawable/card_bg.xml"
+    },
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-release-37:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-release-37:/drawable_card_bg_alt.xml.flat",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/drawable/card_bg_alt.xml"
+    },
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-release-37:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-release-37:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/home/redstar/.gradle/daemon/8.14.8/com.th3enforcer.app-main-38:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.th3enforcer.app-release-37:/layout_activity_main.xml.flat",
+        "source": "com.th3enforcer.app-main-38:/layout/activity_main.xml"
+    }
+]

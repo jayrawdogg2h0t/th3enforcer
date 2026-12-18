@@ -1,0 +1,4 @@
+/home/redstar/Android/Sdk/cmake/3.22.1/bin/ninja \
+  -C \
+  /home/redstar/th3enforcer/app/app/.cxx/Debug/4zg19g2f/arm64-v8a \
+  wlanusb

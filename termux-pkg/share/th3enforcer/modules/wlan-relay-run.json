@@ -1,0 +1,12 @@
+{
+  "id": "wlan-relay-run",
+  "name": "Relay Run Tool",
+  "category": "Wireless Relay",
+  "description": "Run a registered relay binary with a JSON argument array.",
+  "exec": "wlanctl run",
+  "args": [
+    {"key":"tool","label":"Tool","type":"select","flag":"","placeholder":"airodump-ng","options":["airodump-ng","aireplay-ng","tcpdump","aircrack-ng","custom-tool"],"default":"airodump-ng","required":true},
+    {"key":"argv","label":"JSON argv","type":"text","flag":"--argv","placeholder":"[\"-i\",\"wlan1mon\"]","default":"[]"},
+    {"key":"timeout","label":"Timeout seconds","type":"number","flag":"--timeout","placeholder":"30","default":"30"}
+  ]
+}
