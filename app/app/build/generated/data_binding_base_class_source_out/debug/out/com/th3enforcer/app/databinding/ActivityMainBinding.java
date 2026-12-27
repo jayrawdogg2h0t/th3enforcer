@@ -4,6 +4,7 @@ package com.th3enforcer.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -32,7 +33,13 @@ public final class ActivityMainBinding implements ViewBinding {
   public final MaterialButton btnCopy;
 
   @NonNull
+  public final MaterialButton btnCopyCustomCommand;
+
+  @NonNull
   public final MaterialButton btnRun;
+
+  @NonNull
+  public final MaterialButton btnRunCustomCommand;
 
   @NonNull
   public final MaterialButton btnUsbCapture;
@@ -41,10 +48,16 @@ public final class ActivityMainBinding implements ViewBinding {
   public final MaterialButton btnUsbStop;
 
   @NonNull
+  public final MaterialButton btnWifiScan;
+
+  @NonNull
   public final Spinner categorySpinner;
 
   @NonNull
   public final TextView commandPreview;
+
+  @NonNull
+  public final EditText customCommandInput;
 
   @NonNull
   public final TextView hint;
@@ -62,6 +75,9 @@ public final class ActivityMainBinding implements ViewBinding {
   public final TextView pegilentStatus;
 
   @NonNull
+  public final TextView selectedWifiStatus;
+
+  @NonNull
   public final TextView subtitle;
 
   @NonNull
@@ -73,32 +89,49 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final TextView title;
 
+  @NonNull
+  public final LinearLayout wifiNetworkList;
+
+  @NonNull
+  public final TextView wifiScanStatus;
+
   private ActivityMainBinding(@NonNull NestedScrollView rootView,
       @NonNull LinearLayout argsContainer, @NonNull TextView badge, @NonNull MaterialButton btnCopy,
-      @NonNull MaterialButton btnRun, @NonNull MaterialButton btnUsbCapture,
-      @NonNull MaterialButton btnUsbStop, @NonNull Spinner categorySpinner,
-      @NonNull TextView commandPreview, @NonNull TextView hint, @NonNull TextView moduleDesc,
+      @NonNull MaterialButton btnCopyCustomCommand, @NonNull MaterialButton btnRun,
+      @NonNull MaterialButton btnRunCustomCommand, @NonNull MaterialButton btnUsbCapture,
+      @NonNull MaterialButton btnUsbStop, @NonNull MaterialButton btnWifiScan,
+      @NonNull Spinner categorySpinner, @NonNull TextView commandPreview,
+      @NonNull EditText customCommandInput, @NonNull TextView hint, @NonNull TextView moduleDesc,
       @NonNull Spinner moduleSpinner, @NonNull TextView moduleTitle,
-      @NonNull TextView pegilentStatus, @NonNull TextView subtitle, @NonNull TextView textUsbStatus,
-      @NonNull Spinner themeSpinner, @NonNull TextView title) {
+      @NonNull TextView pegilentStatus, @NonNull TextView selectedWifiStatus,
+      @NonNull TextView subtitle, @NonNull TextView textUsbStatus, @NonNull Spinner themeSpinner,
+      @NonNull TextView title, @NonNull LinearLayout wifiNetworkList,
+      @NonNull TextView wifiScanStatus) {
     this.rootView = rootView;
     this.argsContainer = argsContainer;
     this.badge = badge;
     this.btnCopy = btnCopy;
+    this.btnCopyCustomCommand = btnCopyCustomCommand;
     this.btnRun = btnRun;
+    this.btnRunCustomCommand = btnRunCustomCommand;
     this.btnUsbCapture = btnUsbCapture;
     this.btnUsbStop = btnUsbStop;
+    this.btnWifiScan = btnWifiScan;
     this.categorySpinner = categorySpinner;
     this.commandPreview = commandPreview;
+    this.customCommandInput = customCommandInput;
     this.hint = hint;
     this.moduleDesc = moduleDesc;
     this.moduleSpinner = moduleSpinner;
     this.moduleTitle = moduleTitle;
     this.pegilentStatus = pegilentStatus;
+    this.selectedWifiStatus = selectedWifiStatus;
     this.subtitle = subtitle;
     this.textUsbStatus = textUsbStatus;
     this.themeSpinner = themeSpinner;
     this.title = title;
+    this.wifiNetworkList = wifiNetworkList;
+    this.wifiScanStatus = wifiScanStatus;
   }
 
   @Override
@@ -146,9 +179,21 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnCopyCustomCommand;
+      MaterialButton btnCopyCustomCommand = ViewBindings.findChildViewById(rootView, id);
+      if (btnCopyCustomCommand == null) {
+        break missingId;
+      }
+
       id = R.id.btnRun;
       MaterialButton btnRun = ViewBindings.findChildViewById(rootView, id);
       if (btnRun == null) {
+        break missingId;
+      }
+
+      id = R.id.btnRunCustomCommand;
+      MaterialButton btnRunCustomCommand = ViewBindings.findChildViewById(rootView, id);
+      if (btnRunCustomCommand == null) {
         break missingId;
       }
 
@@ -164,6 +209,12 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnWifiScan;
+      MaterialButton btnWifiScan = ViewBindings.findChildViewById(rootView, id);
+      if (btnWifiScan == null) {
+        break missingId;
+      }
+
       id = R.id.categorySpinner;
       Spinner categorySpinner = ViewBindings.findChildViewById(rootView, id);
       if (categorySpinner == null) {
@@ -173,6 +224,12 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.commandPreview;
       TextView commandPreview = ViewBindings.findChildViewById(rootView, id);
       if (commandPreview == null) {
+        break missingId;
+      }
+
+      id = R.id.customCommandInput;
+      EditText customCommandInput = ViewBindings.findChildViewById(rootView, id);
+      if (customCommandInput == null) {
         break missingId;
       }
 
@@ -206,6 +263,12 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.selectedWifiStatus;
+      TextView selectedWifiStatus = ViewBindings.findChildViewById(rootView, id);
+      if (selectedWifiStatus == null) {
+        break missingId;
+      }
+
       id = R.id.subtitle;
       TextView subtitle = ViewBindings.findChildViewById(rootView, id);
       if (subtitle == null) {
@@ -230,9 +293,23 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.wifiNetworkList;
+      LinearLayout wifiNetworkList = ViewBindings.findChildViewById(rootView, id);
+      if (wifiNetworkList == null) {
+        break missingId;
+      }
+
+      id = R.id.wifiScanStatus;
+      TextView wifiScanStatus = ViewBindings.findChildViewById(rootView, id);
+      if (wifiScanStatus == null) {
+        break missingId;
+      }
+
       return new ActivityMainBinding((NestedScrollView) rootView, argsContainer, badge, btnCopy,
-          btnRun, btnUsbCapture, btnUsbStop, categorySpinner, commandPreview, hint, moduleDesc,
-          moduleSpinner, moduleTitle, pegilentStatus, subtitle, textUsbStatus, themeSpinner, title);
+          btnCopyCustomCommand, btnRun, btnRunCustomCommand, btnUsbCapture, btnUsbStop, btnWifiScan,
+          categorySpinner, commandPreview, customCommandInput, hint, moduleDesc, moduleSpinner,
+          moduleTitle, pegilentStatus, selectedWifiStatus, subtitle, textUsbStatus, themeSpinner,
+          title, wifiNetworkList, wifiScanStatus);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

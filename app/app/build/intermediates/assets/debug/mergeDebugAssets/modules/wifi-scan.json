@@ -1,0 +1,8 @@
+{
+  "id": "wifi-scan",
+  "name": "Nearby Wi-Fi Networks",
+  "category": "Quick Actions",
+  "description": "List nearby Wi-Fi access points through Termux:API. Requires the Termux:API app, client package, and its location permission.",
+  "exec": "termux-wifi-scaninfo",
+  "args": []
+}

@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-28:12
-INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-28:12
-INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-28:12
-INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-28:12
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-36:12
+INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-36:12
+INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-36:12
+INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:1-36:12
 MERGED from [androidx.databinding:viewbinding:8.5.2] /home/redstar/.gradle/caches/8.14.8/transforms/22899d33a75dc9c1d6efdf402b98e567/transformed/viewbinding-8.5.2/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.material:material:1.12.0] /home/redstar/.gradle/caches/8.14.8/transforms/a3c9c0cca8461e20ed01c39f44ac0e61/transformed/material-1.12.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /home/redstar/.gradle/caches/8.14.8/transforms/60953182c35f819addc6b8722ecaed85/transformed/constraintlayout-2.1.4/AndroidManifest.xml:2:1-11:12
@@ -61,23 +61,33 @@ MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/redstar/.gradle/caches
 		INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml
 	xmlns:android
 		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:2:11-69
+uses-feature#android.hardware.usb.host
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:4:5-6:36
+	android:required
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:6:9-33
+	android:name
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:5:9-49
 uses-permission#com.termux.permission.RUN_COMMAND
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:4:5-73
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:8:5-73
 	android:name
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:4:22-70
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:8:22-70
 uses-permission#android.permission.INTERNET
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:5:5-67
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:9:5-67
 	android:name
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:5:22-64
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:9:22-64
 queries
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:7:5-9:15
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:11:5-14:15
 package#com.termux
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:8:9-46
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:12:9-46
 	android:name
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:8:18-43
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:12:18-43
+package#com.termux.api
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:13:9-50
+	android:name
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:13:18-47
 application
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:11:5-26:19
-INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:11:5-26:19
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:16:5-34:19
+INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:16:5-34:19
 MERGED from [com.google.android.material:material:1.12.0] /home/redstar/.gradle/caches/8.14.8/transforms/a3c9c0cca8461e20ed01c39f44ac0e61/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] /home/redstar/.gradle/caches/8.14.8/transforms/a3c9c0cca8461e20ed01c39f44ac0e61/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /home/redstar/.gradle/caches/8.14.8/transforms/60953182c35f819addc6b8722ecaed85/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
@@ -99,33 +109,39 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/redstar/.gradle/cache
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.13.1] /home/redstar/.gradle/caches/8.14.8/transforms/0a0fe204c525fb659effe3b199788a01/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:16:9-35
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:21:9-35
 	android:label
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:13:9-41
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:18:9-41
 	android:roundIcon
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:15:9-54
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:20:9-54
 	android:icon
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:14:9-43
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:19:9-43
 	android:allowBackup
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:12:9-35
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:17:9-35
 	android:theme
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:17:9-49
-activity#com.th3enforcer.app.MainActivity
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:18:9-25:20
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:22:9-49
+receiver#com.th3enforcer.app.TermuxCommandResultReceiver
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:23:9-25:40
 	android:exported
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:20:13-36
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:25:13-37
 	android:name
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:19:13-41
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:24:13-56
+activity#com.th3enforcer.app.MainActivity
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:26:9-33:20
+	android:exported
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:28:13-36
+	android:name
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:27:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:21:13-24:29
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:29:13-32:29
 action#android.intent.action.MAIN
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:22:17-69
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:30:17-69
 	android:name
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:22:25-66
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:30:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:23:17-77
+ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:31:17-77
 	android:name
-		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:23:27-74
+		ADDED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml:31:27-74
 uses-sdk
 INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/redstar/th3enforcer/app/app/src/main/AndroidManifest.xml

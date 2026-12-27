@@ -1,0 +1,6 @@
+Aircrack-NG source revision: 7e2256f38f35
+Aircrack-NG source has local modifications: yes
+Android target: aarch64-linux-android
+Android API: 24
+NDK: /home/redstar/Android/Sdk/ndk/21.1.6273396
+Optional targets: all native optional targets enabled

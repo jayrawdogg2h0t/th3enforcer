@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <queries>
         <package android:name="com.termux" />
+        <package android:name="com.termux.api" />
     </queries>
 
     <application
@@ -15,6 +20,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Th3enforcer">
+        <receiver
+            android:name=".TermuxCommandResultReceiver"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

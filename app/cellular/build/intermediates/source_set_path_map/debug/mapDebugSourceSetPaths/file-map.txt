@@ -1,0 +1,7 @@
+com.th3enforcer.cellular-pngs-0 /home/redstar/th3enforcer/app/cellular/build/generated/res/pngs/debug
+com.th3enforcer.cellular-resValues-1 /home/redstar/th3enforcer/app/cellular/build/generated/res/resValues/debug
+com.th3enforcer.cellular-packageDebugResources-2 /home/redstar/th3enforcer/app/cellular/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.th3enforcer.cellular-packageDebugResources-3 /home/redstar/th3enforcer/app/cellular/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.th3enforcer.cellular-debug-4 /home/redstar/th3enforcer/app/cellular/build/intermediates/merged_res/debug/mergeDebugResources
+com.th3enforcer.cellular-debug-5 /home/redstar/th3enforcer/app/cellular/src/debug/res
+com.th3enforcer.cellular-main-6 /home/redstar/th3enforcer/app/cellular/src/main/res

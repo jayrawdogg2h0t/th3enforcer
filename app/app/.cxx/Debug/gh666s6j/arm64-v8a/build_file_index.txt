@@ -1,0 +1,2 @@
+/home/redstar/th3enforcer/native/wlanusb/CMakeLists.txt
+/home/redstar/th3enforcer/native/wlanusb/devourer/CMakeLists.txt

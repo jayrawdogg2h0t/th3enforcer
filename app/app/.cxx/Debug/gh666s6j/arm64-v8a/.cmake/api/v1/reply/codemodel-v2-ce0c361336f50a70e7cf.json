@@ -1,0 +1,129 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.6.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				},
+				{
+					"build" : "devourer",
+					"jsonFile" : "directory-devourer-Debug-b5abcae0a1a53cd161b6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "devourer",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "wlanusb",
+					"targetIndexes" : 
+					[
+						3,
+						4
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "devourer",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 1,
+					"id" : "devourer::@ba178430223a1f9ecef6",
+					"jsonFile" : "target-devourer-Debug-9621421e07f583a3fa7e.json",
+					"name" : "devourer",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "kestrel_halbb::@ba178430223a1f9ecef6",
+					"jsonFile" : "target-kestrel_halbb-Debug-4ece08f8ea31d6b6de80.json",
+					"name" : "kestrel_halbb",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "kestrel_halrf::@ba178430223a1f9ecef6",
+					"jsonFile" : "target-kestrel_halrf-Debug-5bd7ef93ae7d37bae7d4.json",
+					"name" : "kestrel_halrf",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "wlanusb::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-wlanusb-Debug-8a470b5ca7de5f792783.json",
+					"name" : "wlanusb",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "wlanusb_libusb::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-wlanusb_libusb-Debug-be2d5900307c14992579.json",
+					"name" : "wlanusb_libusb",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/redstar/th3enforcer/app/app/.cxx/Debug/gh666s6j/arm64-v8a",
+		"source" : "/home/redstar/th3enforcer/native/wlanusb"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

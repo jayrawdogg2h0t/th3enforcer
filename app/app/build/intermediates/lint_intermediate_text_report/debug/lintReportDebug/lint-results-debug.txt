@@ -20,22 +20,28 @@
 
    https://developer.android.com/distribute/best-practices/develop/target-sdk.html
 
-/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:75: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:89: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
         val homes = listOf("/data/data/com.termux/files/home/.pegilent", "/data/data/com.termux/files/home/.penligent")
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:75: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:89: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
         val homes = listOf("/data/data/com.termux/files/home/.pegilent", "/data/data/com.termux/files/home/.penligent")
                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:169: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
+                "/data/data/com.termux/files/usr/bin/termux-wifi-scaninfo",
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/ModuleRepo.kt:70: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
         val homes = listOf("/data/data/com.termux/files/home/.pegilent", "/data/data/com.termux/files/home/.penligent")
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/ModuleRepo.kt:70: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
         val homes = listOf("/data/data/com.termux/files/home/.pegilent", "/data/data/com.termux/files/home/.penligent")
                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/TermuxBridge.kt:37: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/TermuxBridge.kt:83: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
+            putExtra(EXTRA_WORKDIR, "/data/data/com.termux/files/home")
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/TermuxBridge.kt:142: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
                 putExtra("com.termux.RUN_COMMAND_PATH", "/data/data/com.termux/files/usr/bin/bash")
                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/TermuxBridge.kt:39: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/TermuxBridge.kt:144: Warning: Do not hardcode "/data/"; use Context.getFilesDir().getPath() instead [SdCardPath]
                 putExtra("com.termux.RUN_COMMAND_WORKDIR", "/data/data/com.termux/files/home")
                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -66,7 +72,7 @@
 /home/redstar/th3enforcer/app/app/build.gradle.kts:70: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.4 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/build.gradle.kts:71: Warning: A newer version of androidx.activity:activity-ktx than 1.9.1 is available: 1.13.0 [GradleDependency]
+/home/redstar/th3enforcer/app/app/build.gradle.kts:71: Warning: A newer version of androidx.activity:activity-ktx than 1.9.1 is available: 1.13.1 [GradleDependency]
     implementation("androidx.activity:activity-ktx:1.9.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -76,6 +82,31 @@
    are cases where you deliberately want to stick with an older version.
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
+
+/home/redstar/th3enforcer/app/app/src/main/res/values/strings.xml:20: Warning: Formatting %d followed by words ("nearby"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="wifi_scan_count">%1$d nearby network(s). Tap one to select it.</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
 
 /home/redstar/th3enforcer/app/app/build.gradle.kts:23: Warning: Missing x86_64 ABI support for ChromeOS [ChromeOsAbiSupport]
             abiFilters += listOf("arm64-v8a")
@@ -91,7 +122,7 @@
 
    https://developer.android.com/ndk/guides/abis
 
-/home/redstar/th3enforcer/app/app/src/main/java/com/wlanrelay/usb/UsbCaptureController.kt:89: Warning: Unnecessary; SDK_INT is always >= 24 [ObsoleteSdkInt]
+/home/redstar/th3enforcer/app/app/src/main/java/com/wlanrelay/usb/UsbCaptureController.kt:116: Warning: Unnecessary; SDK_INT is always >= 24 [ObsoleteSdkInt]
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -104,7 +135,7 @@
    where the version qualifier is less than or equal to the minSdkVersion,
    where the contents should be merged into the best folder.
 
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:82: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:139: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
             <LinearLayout
              ~~~~~~~~~~~~
 
@@ -171,6 +202,9 @@
 /home/redstar/th3enforcer/app/app/src/main/res/values/strings.xml:13: Warning: The resource R.string.pegilent_status appears to be unused [UnusedResources]
     <string name="pegilent_status">Data source</string>
             ~~~~~~~~~~~~~~~~~~~~~~
+/home/redstar/th3enforcer/app/app/src/main/res/values/strings.xml:27: Warning: The resource R.string.wifi_details appears to be unused [UnusedResources]
+    <string name="wifi_details">%1$s · %2$s dBm · %3$d MHz</string>
+            ~~~~~~~~~~~~~~~~~~~
 /home/redstar/th3enforcer/app/app/src/main/res/values/themes.xml:17: Warning: The resource R.style.Th3Card appears to be unused [UnusedResources]
     <style name="Th3Card">
            ~~~~~~~~~~~~~~
@@ -208,10 +242,43 @@
    application iconwill not show if your monochrome attribute is not also
    specified in android:roundIcon.
 
-/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:149: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:327: Warning: Missing autofillHints attribute [Autofill]
+            <EditText
+             ~~~~~~~~
+
+   Explanation for issues of type "Autofill":
+   Specify an autofillHints attribute when targeting SDK version 26 or higher
+   or explicitly specify that the view is not important for autofill. Your app
+   can help an autofill service classify the data correctly by providing the
+   meaning of each view that could be autofillable, such as views representing
+   usernames, passwords, credit card fields, email addresses, etc.
+
+   The hints can have any value, but it is recommended to use predefined
+   values like 'username' for a username or 'creditCardNumber' for a credit
+   card number. For a list of all predefined autofill hint constants, see the
+   AUTOFILL_HINT_ constants in the View reference at
+   https://developer.android.com/reference/android/view/View.html.
+
+   You can mark a view unimportant for autofill by specifying an
+   importantForAutofill attribute on that view or a parent view. See
+   https://developer.android.com/reference/android/view/View.html#setImportant
+   ForAutofill(int).
+
+   https://developer.android.com/guide/topics/text/autofill.html
+
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:212: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "${network.ssid}\n${details.joinToString(" · ")}"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:217: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                selectedWifiStatus.text = getString(
+                                          ^
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:217: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                selectedWifiStatus.text = getString(
+                                          ^
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:279: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
                 text = "No arguments. This module runs with defaults."
                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:158: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/redstar/th3enforcer/app/app/src/main/java/com/th3enforcer/app/MainActivity.kt:288: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
                 text = spec.label + if (spec.required) " *" else ""
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -237,28 +304,28 @@
 /home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:71: Warning: Hardcoded string "Data source: scanning...", should use @string resource [HardcodedText]
                 android:text="Data source: scanning..." />
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:134: Warning: Hardcoded string "Module", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:191: Warning: Hardcoded string "Module", should use @string resource [HardcodedText]
                 android:text="Module" />
                 ~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:143: Warning: Hardcoded string "Description", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:200: Warning: Hardcoded string "Description", should use @string resource [HardcodedText]
                 android:text="Description" />
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:179: Warning: Hardcoded string "th3enforcer run ...", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:236: Warning: Hardcoded string "th3enforcer run ...", should use @string resource [HardcodedText]
                 android:text="th3enforcer run ..." />
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:189: Warning: Hardcoded string "No local USB session", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:246: Warning: Hardcoded string "No local USB session", should use @string resource [HardcodedText]
                 android:text="No local USB session" />
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:202: Warning: Hardcoded string "Start USB capture", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:259: Warning: Hardcoded string "Start USB capture", should use @string resource [HardcodedText]
                     android:text="Start USB capture" />
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:211: Warning: Hardcoded string "Stop USB capture", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:268: Warning: Hardcoded string "Stop USB capture", should use @string resource [HardcodedText]
                     android:text="Stop USB capture" />
                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:243: Warning: Hardcoded string "Runs via Termux RUN_COMMAND. Ensure Termux is installed (F-Droid/GitHub) and command permission is granted.", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:300: Warning: Hardcoded string "Runs via Termux RUN_COMMAND. Ensure Termux is installed (F-Droid/GitHub) and command permission is granted.", should use @string resource [HardcodedText]
                 android:text="Runs via Termux RUN_COMMAND. Ensure Termux is installed (F-Droid/GitHub) and command permission is granted." />
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:252: Warning: Hardcoded string "th3enforcer • local tool orchestrator", should use @string resource [HardcodedText]
+/home/redstar/th3enforcer/app/app/src/main/res/layout/activity_main.xml:372: Warning: Hardcoded string "th3enforcer • local tool orchestrator", should use @string resource [HardcodedText]
             android:text="th3enforcer • local tool orchestrator"
             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -276,4 +343,4 @@
    There are quickfixes to automatically extract this hardcoded string into a
    resource lookup.
 
-0 errors, 45 warnings
+0 errors, 53 warnings

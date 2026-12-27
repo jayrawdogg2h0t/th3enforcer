@@ -1,0 +1,62 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.th3enforcer.cellular-debug-4:/values_values.arsc.flat",
+            "map": [
+                {
+                    "source": "/home/redstar/th3enforcer/app/cellular/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "2,3,11,7,8,6,5,10,9,4",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,117,908,400,478,334,230,701,639,172",
+                        "endColumns": "61,54,126,77,160,65,103,206,61,57",
+                        "endOffsets": "112,167,1030,473,634,395,329,903,696,225"
+                    },
+                    "to": {
+                        "startLines": "7,8,9,10,11,12,13,14,15,16",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "268,330,385,512,590,751,817,921,1128,1190",
+                        "endColumns": "61,54,126,77,160,65,103,206,61,57",
+                        "endOffsets": "325,380,507,585,746,812,916,1123,1185,1243"
+                    }
+                },
+                {
+                    "source": "/home/redstar/th3enforcer/app/cellular/src/main/res/values/colors.xml",
+                    "from": {
+                        "startLines": "6,2,4,5,3",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "227,55,142,187,100",
+                        "endColumns": "40,44,44,39,41",
+                        "endOffsets": "263,95,182,222,137"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,96,141,186,226",
+                        "endColumns": "40,44,44,39,41",
+                        "endOffsets": "91,136,181,221,263"
+                    }
+                },
+                {
+                    "source": "/home/redstar/th3enforcer/app/cellular/src/main/res/values/themes.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "8",
+                        "endColumns": "12",
+                        "endOffsets": "473"
+                    },
+                    "to": {
+                        "startLines": "17",
+                        "startColumns": "4",
+                        "startOffsets": "1248",
+                        "endLines": "23",
+                        "endColumns": "12",
+                        "endOffsets": "1666"
+                    }
+                }
+            ]
+        }
+    ]
+}

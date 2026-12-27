@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../.."
+		}
+	],
+	"settings": {
+		"jetbrains.kotlin.hints.call.chains": true
+	}
+}

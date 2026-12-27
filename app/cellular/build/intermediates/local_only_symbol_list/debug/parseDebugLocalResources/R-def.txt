@@ -1,0 +1,20 @@
+R_DEF: Internal format may change without notice
+local
+color accent
+color background
+color foreground
+color muted
+color surface
+drawable card_background
+layout activity_main
+string app_name
+string eyebrow
+string privacy_note
+string receiver_status
+string receiver_status_detail
+string receiver_status_title
+string subtitle
+string summary_detail
+string summary_title
+string title
+style Theme.CellularMonitor

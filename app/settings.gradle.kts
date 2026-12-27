@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "th3enforcer"
-include(":app")
+include(":app", ":cellular")

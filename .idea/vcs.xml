@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/build-scripts/work/aircrack-ng" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/build-scripts/work/openssl" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/build-scripts/work/pcre2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/native/wlanusb/devourer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/native/wlanusb/libusb" vcs="Git" />
   </component>
 </project>

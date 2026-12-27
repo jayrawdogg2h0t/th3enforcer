@@ -1,0 +1,4 @@
+Android target: aarch64-linux-android
+Android API: 24
+libpcap 1.11.1 ac3b1ee6c6b3a52f77d530b4b54d08f8adcb9929c2c47ac5bfd3db70e73df6da
+SQLite 3.55.0 1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8

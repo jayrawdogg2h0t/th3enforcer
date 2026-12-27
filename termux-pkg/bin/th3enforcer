@@ -19,9 +19,27 @@ Usage:
   th3enforcer info <module>
   th3enforcer run wlanctl <cli-args...>
   th3enforcer doctor
+  th3enforcer -a [aircrack-ng args...]
+  th3enforcer -am [airmon-ng args...]
+  th3enforcer -n [nmcli args...]
+  th3enforcer -de [dnsenum args...]
+  te <same arguments as th3enforcer>
 
 Modules are defined in $PREFIX/share/th3enforcer/modules/*.json
 Relay modules use $PREFIX/bin/wlanctl and ~/.config/wlanctl/config.json
+
+Shortcuts:
+  -a,  --aircrack-ng   aircrack-ng
+  -am, --airmon-ng     airmon-ng
+  -n,  --nmcli         nmcli
+  -de, --dnsenum       dnsenum
+  -dr, --dnsrecon      dnsrecon
+  -ns, --nslookup      nslookup
+  -ne, --netexec       netexec
+  -v,  --villain       villain
+  -w,  --wlanctl       wlanctl
+
+airmon-ng check kill can stop network services; it is never run automatically.
 EOF
 }
 
@@ -39,7 +57,11 @@ info_module() {
 run_module() {
   local m="$1"; shift || true
   case "$m" in
-    aircrack-ng) exec "$BIN_DIR/aircrack-ng" "$@" ;;
+    airbase-ng|aircrack-ng|airdecap-ng|airdecloak-ng|aireplay-ng|airolib-ng|airodump-ng|\
+    airodump-ng-oui-update|airserv-ng|airmon-ng|airtun-ng|besside-ng|\
+    besside-ng-crawler|buddy-ng|easside-ng|ivstools|kstats|makeivs-ng|\
+    packetforge-ng|tkiptun-ng|wesside-ng|wpaclean)
+      exec "$BIN_DIR/$m" "$@" ;;
     nmcli) exec "$BIN_DIR/nmcli" "$@" ;;
     nslookup) exec "$BIN_DIR/nslookup" "$@" ;;
     villain) exec "$PREFIX/bin/python" "$PREFIX/share/th3enforcer/tools/villain/Villain.py" "$@" ;;
@@ -75,7 +97,7 @@ PY
 doctor() {
   echo "PREFIX=$PREFIX"
   echo "modules: $(list_modules | wc -l | tr -d ' ')"
-  for b in aircrack-ng nmcli nslookup; do
+  for b in aircrack-ng airmon-ng airodump-ng aireplay-ng nmcli nslookup; do
     if [ -x "$BIN_DIR/$b" ]; then echo "ok  $b"; else echo "miss $b ($BIN_DIR/$b)"; fi
   done
   if [ -x "$PREFIX/bin/wlanctl" ]; then echo "ok  wlanctl"; else echo "miss wlanctl ($PREFIX/bin/wlanctl)"; fi
@@ -89,5 +111,18 @@ case "$cmd" in
   info) info_module "${1:?module name required}" ;;
   run) run_module "${1:?module name required}" "${@:2}" ;;
   doctor) doctor ;;
+  -a|--aircrack-ng) run_module aircrack-ng "$@" ;;
+  -am|--airmon-ng) run_module airmon-ng "$@" ;;
+  -n|--nmcli) run_module nmcli "$@" ;;
+  -de|--dnsenum) run_module dnsenum "$@" ;;
+  -dr|--dnsrecon) run_module dnsrecon "$@" ;;
+  -ns|--nslookup) run_module nslookup "$@" ;;
+  -ne|--netexec) run_module netexec "$@" ;;
+  -v|--villain) run_module villain "$@" ;;
+  -w|--wlanctl) run_module wlanctl "$@" ;;
+  -*)
+    printf 'unknown shortcut: %s\n' "$cmd" >&2
+    usage >&2
+    exit 2 ;;
   *) usage; exit 2 ;;
 esac

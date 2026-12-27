@@ -9,6 +9,7 @@ import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbManager
 import android.os.Build
 import android.app.PendingIntent
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 
 class UsbCaptureController(
@@ -77,23 +78,54 @@ class UsbCaptureController(
             onStatus("USB capture already running")
             return
         }
-        val device = manager.deviceList.values.firstOrNull()
-        if (device == null) {
+        val devices = manager.deviceList.values.toList()
+        if (devices.isEmpty()) {
             onStatus("No USB adapter attached")
             return
         }
-        pendingDevice = device
         pendingChannel = channel
         pendingWidth = width
         pendingPrefix = prefix
+
+        if (devices.size == 1) {
+            requestPermission(devices.single())
+            return
+        }
+
+        val labels = devices.map { device ->
+            val name = listOfNotNull(
+                device.manufacturerName?.takeIf(String::isNotBlank),
+                device.productName?.takeIf(String::isNotBlank)
+            ).joinToString(" ").ifBlank { "USB device" }
+            "$name (${device.vendorId.toString(16).padStart(4, '0')}:${device.productId.toString(16).padStart(4, '0')})"
+        }
+        AlertDialog.Builder(activity)
+            .setTitle("Select the Wi-Fi adapter")
+            .setItems(labels.toTypedArray()) { _, index ->
+                requestPermission(devices[index])
+            }
+            .setNegativeButton("Cancel") { _, _ ->
+                onStatus("USB adapter selection cancelled")
+            }
+            .show()
+        onStatus("Select the Wi-Fi adapter from the attached USB devices")
+    }
+
+    private fun requestPermission(device: UsbDevice) {
+        pendingDevice = device
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         } else {
             PendingIntent.FLAG_UPDATE_CURRENT
         }
-        val intent = PendingIntent.getBroadcast(activity, permissionRequestCode, Intent(permissionAction), flags)
+        val intent = PendingIntent.getBroadcast(
+            activity,
+            permissionRequestCode,
+            Intent(permissionAction).setPackage(activity.packageName),
+            flags
+        )
         manager.requestPermission(device, intent)
-        onStatus("Waiting for USB permission...")
+        onStatus("Waiting for USB permission for ${device.productName ?: "selected adapter"}...")
     }
 
     fun stop() {

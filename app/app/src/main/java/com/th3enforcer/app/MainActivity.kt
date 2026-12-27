@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.*
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.setPadding
 import com.google.android.material.button.MaterialButton
@@ -26,12 +27,18 @@ class MainActivity : AppCompatActivity() {
     private lateinit var commandPreview: TextView
     private lateinit var pegilentStatus: TextView
     private lateinit var textUsbStatus: TextView
+    private lateinit var wifiScanButton: MaterialButton
+    private lateinit var wifiScanStatus: TextView
+    private lateinit var selectedWifiStatus: TextView
+    private lateinit var wifiNetworkList: LinearLayout
+    private lateinit var customCommandInput: EditText
     private lateinit var root: View
     private lateinit var usbCaptureController: UsbCaptureController
 
     private var modules: List<ModuleDef> = emptyList()
     private var filtered: List<ModuleDef> = emptyList()
     private var selected: ModuleDef? = null
+    private var selectedWifi: WifiNetwork? = null
     private val argInputs = mutableMapOf<String, View>()
 
     private val themes = listOf("Neon (Dark)", "Amber Forge", "Ice Ops")
@@ -50,6 +57,11 @@ class MainActivity : AppCompatActivity() {
         commandPreview = findViewById(R.id.commandPreview)
         pegilentStatus = findViewById(R.id.pegilentStatus)
         textUsbStatus = findViewById(R.id.textUsbStatus)
+        wifiScanButton = findViewById(R.id.btnWifiScan)
+        wifiScanStatus = findViewById(R.id.wifiScanStatus)
+        selectedWifiStatus = findViewById(R.id.selectedWifiStatus)
+        wifiNetworkList = findViewById(R.id.wifiNetworkList)
+        customCommandInput = findViewById(R.id.customCommandInput)
         usbCaptureController = UsbCaptureController(this) { message ->
             textUsbStatus.text = message
         }
@@ -57,6 +69,8 @@ class MainActivity : AppCompatActivity() {
         modules = ModuleRepo.loadModules(this)
         setupThemes()
         setupCategories()
+        setupWifiScanner()
+        setupCustomCommand()
         setupRunButtons()
         updatePegilentStatus()
     }
@@ -131,6 +145,122 @@ class MainActivity : AppCompatActivity() {
             if (pos in filtered.indices) selectModule(filtered[pos])
         }
         if (filtered.isNotEmpty()) selectModule(filtered[0])
+    }
+
+    private fun setupWifiScanner() {
+        wifiScanButton.setOnClickListener {
+            wifiNetworkList.removeAllViews()
+            selectedWifi = null
+            selectedWifiStatus.setText(R.string.no_wifi_selected)
+            wifiScanStatus.setText(R.string.wifi_scan_running)
+            wifiScanButton.isEnabled = false
+
+            if (!TermuxBridge.isTermuxInstalled(this)) {
+                showWifiScanError(getString(R.string.wifi_scan_termux_missing))
+                return@setOnClickListener
+            }
+            if (!TermuxBridge.isTermuxApiInstalled(this)) {
+                showWifiScanError(getString(R.string.wifi_scan_api_missing))
+                return@setOnClickListener
+            }
+
+            val started = TermuxBridge.runInTermuxWithResult(
+                this,
+                "/data/data/com.termux/files/usr/bin/termux-wifi-scaninfo",
+                emptyArray()
+            ) { result ->
+                wifiScanButton.isEnabled = true
+                if (result.error != null || result.exitCode != 0) {
+                    val detail = result.error
+                        ?: result.stderr.trim().ifEmpty {
+                            result.stdout.trim().ifEmpty {
+                                getString(R.string.wifi_scan_command_missing)
+                            }
+                        }
+                    showWifiScanError(detail)
+                    return@runInTermuxWithResult
+                }
+
+                val networks = try {
+                    WifiNetworkParser.parse(result.stdout)
+                } catch (error: org.json.JSONException) {
+                    showWifiScanError(error.message ?: getString(R.string.wifi_scan_command_missing))
+                    return@runInTermuxWithResult
+                }
+                if (networks.isEmpty()) {
+                    wifiScanStatus.setText(R.string.wifi_scan_empty)
+                    return@runInTermuxWithResult
+                }
+
+                wifiScanStatus.text = getString(R.string.wifi_scan_count, networks.size)
+                networks.forEach(::addWifiNetwork)
+            }
+            if (!started) {
+                wifiScanButton.isEnabled = true
+                showWifiScanError(getString(R.string.wifi_scan_command_missing))
+            }
+        }
+    }
+
+    private fun addWifiNetwork(network: WifiNetwork) {
+        val details = buildList {
+            add(network.bssid)
+            network.signalDbm?.let { add("$it dBm") }
+            network.frequencyMhz?.let { add("$it MHz") }
+        }
+        val row = MaterialButton(this).apply {
+            text = "${network.ssid}\n${details.joinToString(" · ")}"
+            isAllCaps = false
+            textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            setOnClickListener {
+                selectedWifi = network
+                selectedWifiStatus.text = getString(
+                    R.string.selected_wifi,
+                    network.ssid,
+                    network.bssid
+                ) + "\n" + getString(R.string.wifi_selection_note)
+            }
+        }
+        wifiNetworkList.addView(
+            row,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        )
+    }
+
+    private fun showWifiScanError(message: String) {
+        wifiScanStatus.text = getString(R.string.wifi_scan_error, message)
+        wifiScanButton.isEnabled = true
+    }
+
+    private fun setupCustomCommand() {
+        findViewById<MaterialButton>(R.id.btnCopyCustomCommand).setOnClickListener {
+            val command = customCommandInput.text?.toString()?.trim().orEmpty()
+            if (command.isEmpty()) {
+                Toast.makeText(this, R.string.custom_command_empty, Toast.LENGTH_SHORT).show()
+            } else {
+                copyToClipboard(command)
+                Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
+            }
+        }
+        findViewById<MaterialButton>(R.id.btnRunCustomCommand).setOnClickListener {
+            val command = customCommandInput.text?.toString()?.trim().orEmpty()
+            if (command.isEmpty()) {
+                Toast.makeText(this, R.string.custom_command_empty, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            AlertDialog.Builder(this)
+                .setTitle(R.string.custom_command_confirm_title)
+                .setMessage(R.string.custom_command_confirm_message)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.run_in_termux) { _, _ ->
+                    copyToClipboard(command)
+                    TermuxBridge.runInTermux(this, command)
+                }
+                .show()
+        }
     }
 
     private fun selectModule(m: ModuleDef) {

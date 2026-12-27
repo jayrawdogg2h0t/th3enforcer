@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">th3enforcer Cell Monitor</string>
+    <string name="eyebrow">TH3ENFORCER ADD-ON</string>
+    <string name="title">Cellular signal monitor</string>
+    <string name="subtitle">Receive-only summaries of cellular technology and signal presence.</string>
+    <string name="receiver_status_title">Receiver status</string>
+    <string name="receiver_status">No compatible receiver configured</string>
+    <string name="receiver_status_detail">No radio scans are running. Select and validate a supported receiver before adding a device-specific backend.</string>
+    <string name="summary_title">Summary-only design</string>
+    <string name="summary_detail">A future backend may report technology family, a coarse signal level, and observation time. The app has no subscriber, message, or raw-sample collection interface.</string>
+    <string name="privacy_note">No cellular, location, USB, or network permissions are requested by this starter app.</string>
+</resources>

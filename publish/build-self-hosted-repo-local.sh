@@ -6,7 +6,7 @@ IN="$ROOT/publish/apt-repo-input"
 OUT="$ROOT/publish/self-hosted-repo"
 DIST=stable
 COMP=main
-ARCH=all
+ARCH=aarch64
 rm -rf "$OUT"
 mkdir -p "$OUT/dists/$DIST/$COMP/binary-$ARCH" "$OUT/pool/$COMP"
 cp "$IN"/*.deb "$OUT/pool/$COMP/"

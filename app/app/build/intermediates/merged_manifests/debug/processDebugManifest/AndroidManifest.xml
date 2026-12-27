@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.th3enforcer.app"
-    android:versionCode="1"
-    android:versionName="1.0.0" >
+    android:versionCode="2"
+    android:versionName="1.0.1" >
 
     <uses-sdk
         android:minSdkVersion="24"
         android:targetSdkVersion="34" />
+
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
 
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <queries>
         <package android:name="com.termux" />
+        <package android:name="com.termux.api" />
     </queries>
 
     <permission
@@ -31,6 +36,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Th3enforcer" >
+        <receiver
+            android:name="com.th3enforcer.app.TermuxCommandResultReceiver"
+            android:exported="false" />
+
         <activity
             android:name="com.th3enforcer.app.MainActivity"
             android:exported="true" >

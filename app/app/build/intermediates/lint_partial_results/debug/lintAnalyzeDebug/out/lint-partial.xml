@@ -12,12 +12,12 @@
                     <map id="android.intent.action.VIEW (used to start an activity)">
                         <location id="0"
                             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/th3enforcer/app/TermuxBridge.kt"
-                            line="29"
+                            line="134"
                             column="39"
-                            startOffset="992"
-                            endLine="29"
+                            startOffset="5114"
+                            endLine="134"
                             endColumn="123"
-                            endOffset="1076"/>
+                            endOffset="5198"/>
                     </map>
             </map>
     </map>
@@ -46,6 +46,14 @@
             endLine="21"
             endColumn="30"
             endOffset="736"/>
+        <location id="R.string.wifi_details"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="27"
+            column="13"
+            startOffset="2113"
+            endLine="27"
+            endColumn="32"
+            endOffset="2132"/>
         <location id="R.color.danger"
             file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
             line="8"
@@ -120,7 +128,7 @@
             endOffset="616"/>
         <entry
             name="model"
-            string="color[surface(U),stroke(U),surface2(U),bg(U),text(U),muted(U),accent(U),bg2(D),accent2(U),danger(D),amber_accent(D),amber_accent2(D),amber_bg(D),amber_surface(D),ice_accent(D),ice_accent2(D),ice_bg(D),ice_surface(D)],drawable[card_bg(U),card_bg_alt(U),ic_launcher_foreground(U)],id[title(U),subtitle(D),badge(U),pegilentStatus(U),themeSpinner(U),categorySpinner(U),moduleSpinner(U),moduleTitle(U),moduleDesc(U),argsContainer(U),commandPreview(U),textUsbStatus(U),btnUsbCapture(U),btnUsbStop(U),btnRun(U),btnCopy(U),hint(D)],layout[activity_main(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U),tagline(U),theme(U),category(U),modules(U),output(U),run_in_termux(U),copy_cmd(U),no_termux(U),termux_perm(U),sent(U),pegilent_status(D)],style[Theme_Th3enforcer(U),Widget_Material3_Button_OutlinedButton(R),Theme_Material3_Dark_NoActionBar(R),Th3Button(U),Widget_Material3_Button(R),Th3Card(D)];12^0^1,13^2^1,26^3^12^4^2a^5^13^6^2b^2c^2d^2e^36^2f^30,27^3^14,28^3^14,35^37^6^8^3^4^38,38^39,3a^12;;;"/>
+            string="color[surface(U),stroke(U),surface2(U),bg(U),text(U),muted(U),accent(U),bg2(D),accent2(U),danger(D),amber_accent(D),amber_accent2(D),amber_bg(D),amber_surface(D),ice_accent(D),ice_accent2(D),ice_bg(D),ice_surface(D)],drawable[card_bg(U),card_bg_alt(U),ic_launcher_foreground(U)],id[title(U),subtitle(D),badge(U),pegilentStatus(U),btnWifiScan(U),wifiScanStatus(U),selectedWifiStatus(U),wifiNetworkList(U),themeSpinner(U),categorySpinner(U),moduleSpinner(U),moduleTitle(U),moduleDesc(U),argsContainer(U),commandPreview(U),textUsbStatus(U),btnUsbCapture(U),btnUsbStop(U),btnRun(U),btnCopy(U),hint(D),customCommandInput(U),btnRunCustomCommand(U),btnCopyCustomCommand(U)],layout[activity_main(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U),tagline(U),guided_wifi_title(U),guided_wifi_description(U),scan_nearby_wifi(U),wifi_scan_ready(U),no_wifi_selected(U),theme(U),category(U),modules(U),output(U),run_in_termux(U),copy_cmd(U),custom_command_title(U),custom_command_description(U),custom_command_hint(U),run_custom_command(U),no_termux(U),termux_perm(U),sent(U),pegilent_status(D),wifi_scan_running(U),wifi_scan_empty(U),wifi_scan_count(U),wifi_scan_termux_missing(U),wifi_scan_api_missing(U),wifi_scan_command_missing(U),wifi_scan_error(U),selected_wifi(U),wifi_details(D),wifi_selection_note(U),custom_command_empty(U),custom_command_confirm_title(U),custom_command_confirm_message(U),copied(U)],style[Theme_Th3enforcer(U),Widget_Material3_Button_OutlinedButton(R),Theme_Material3_Dark_NoActionBar(R),Th3Button(U),Widget_Material3_Button(R),Th3Card(D)];12^0^1,13^2^1,2d^3^12^4^31^5^13^6^32^33^34^35^36^37^38^39^3a^54^3b^3c^3d^3e^3f^40,2e^3^14,2f^3^14,53^55^6^8^3^4^56,56^57,58^12;;;"/>
     </map>
 
 </incidents>
