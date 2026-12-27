@@ -2,4 +2,5 @@ app/app/src/main/jniLibs/arm64-v8a/libairodump-ng.so filter=lfs diff=lfs merge=l
 termux-pkg/lib/th3enforcer/bin/* filter=lfs diff=lfs merge=lfs -text
 termux-pkg/lib/th3enforcer/bin/airmon-ng -filter -diff -merge text
 termux-pkg/lib/th3enforcer/bin/airodump-ng-oui-update -filter -diff -merge text
+*.a filter=lfs diff=lfs merge=lfs -text
 .a filter=lfs diff=lfs merge=lfs -text
